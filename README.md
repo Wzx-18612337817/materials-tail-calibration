@@ -274,3 +274,10 @@ CITATION.cff
 公开数据下载说明
 仓库 URL 与 DOI
 ```
+
+
+## License
+
+本仓库代码采用 MIT License，见 `LICENSE`。
+
+Matbench / JDFT2D 数据与上游 CGCNN 代码不自动适用本 LICENSE，具体见 `THIRD_PARTY.md`。
