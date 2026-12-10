@@ -1,0 +1,2 @@
+{"event": "seal_created", "version": "v1_stratified", "timestamp": "2026-11-29T22:05:26.019147+08:00", "seal_sha256": "35f210177af57169069bd77e7837e11580e30a1c7ce1e42288acfa6e89466ef3", "previous": null}
+{"event": "evaluation_started", "timestamp": "2026-11-30T21:40:51.135173+08:00", "seal_version": "v1_stratified", "seal_sha256": "35f210177af57169069bd77e7837e11580e30a1c7ce1e42288acfa6e89466ef3", "methods": ["baseline", "huber", "tail_aware"]}

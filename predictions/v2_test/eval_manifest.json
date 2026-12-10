@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-01T20:47:37.133402+08:00",
+  "seal_version": "v2_stratified",
+  "seal_sha256": "23bceb33f0632403663c38306807942da255b822c970174ee258b34b08339d75",
+  "methods": [
+    "baseline",
+    "huber"
+  ],
+  "n_prediction_rows": 1272,
+  "predictions_sha256": "56779367954a647530c2f3c4d093b8bd06b54c44f9750a02b56178ba41108f3f",
+  "metrics_sha256": "09efb6647874f4793a7d5fcab37ba2f600fd60b8a6eca2dbb679e83f9723dff2"
+}

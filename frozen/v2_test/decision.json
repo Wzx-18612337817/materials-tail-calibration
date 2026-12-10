@@ -1,0 +1,36 @@
+{
+  "version": "v2_test",
+  "frozen_at": "2026-12-03T19:15:00+08:00",
+  "primary_method": "huber",
+  "architecture": "CGCNN",
+  "seed_count": 1,
+  "stratified": {
+    "baseline_mae": 57.09797852535867,
+    "huber_mae": 53.69440130259455,
+    "delta": -3.4035772227641172,
+    "ci95": [-5.953719037883687, -0.7710824411620139],
+    "top10_delta": -33.521210074424744,
+    "top5_delta": -32.33933436870575
+  },
+  "group": {
+    "baseline_mae": 57.902496,
+    "huber_mae": 49.135506,
+    "delta": -8.766990709604707,
+    "ci95": [-11.527887728379207, -6.073772308511556],
+    "top10_delta": -61.1583606004715,
+    "top5_delta": -65.95117604732513
+  },
+  "cross_architecture": {
+    "actual": "CHGNet",
+    "megnet_status": "not_completed_dgl_abi",
+    "status": "exploratory"
+  },
+  "tuning_locked": true,
+  "next_version": "v3",
+  "caveats": [
+    "one seed",
+    "group hyperparameters transferred from stratified",
+    "CHGNet is pretrained and frozen",
+    "v1 and v2 tail conclusions differ by split"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "0": {
+    "fold": 0,
+    "methods": {
+      "ridge": {
+        "alpha": 10.0,
+        "val_mae": 52.61865294723696,
+        "val_rmse": 71.56837880037965,
+        "test_mae": 72.5065591119656,
+        "test_rmse": 167.54641780063045,
+        "test_evaluated": true
+      },
+      "huber": {
+        "alpha": 0.1,
+        "val_mae": 32.5956809862918,
+        "val_rmse": 63.37835774295466,
+        "test_mae": 55.42605671312536,
+        "test_rmse": 169.08615833632666,
+        "test_evaluated": true
+      }
+    }
+  },
+  "1": {
+    "fold": 1,
+    "methods": {
+      "ridge": {
+        "alpha": 100.0,
+        "val_mae": 67.3118955393975,
+        "val_rmse": 124.14335940234277,
+        "test_mae": 59.686384590356695,
+        "test_rmse": 89.18236330602791,
+        "test_evaluated": true
+      },
+      "huber": {
+        "alpha": 1.0,
+        "val_mae": 46.875386475071785,
+        "val_rmse": 127.97274412876297,
+        "test_mae": 39.33728738840486,
+        "test_rmse": 80.66917953147093,
+        "test_evaluated": true
+      }
+    }
+  },
+  "2": {
+    "fold": 2,
+    "methods": {
+      "ridge": {
+        "alpha": 100.0,
+        "val_mae": 68.28446053145886,
+        "val_rmse": 132.18523871516075,
+        "test_mae": 71.31882831413775,
+        "test_rmse": 127.36886405851993,
+        "test_evaluated": true
+      },
+      "huber": {
+        "alpha": 0.1,
+        "val_mae": 50.70460382330358,
+        "val_rmse": 132.78241820456873,
+        "test_mae": 56.50619285492632,
+        "test_rmse": 128.72798823280735,
+        "test_evaluated": true
+      }
+    }
+  },
+  "3": {
+    "fold": 3,
+    "methods": {
+      "ridge": {
+        "alpha": 100.0,
+        "val_mae": 61.81783684721716,
+        "val_rmse": 129.32537188909794,
+        "test_mae": 69.33148396086531,
+        "test_rmse": 136.5482092000329,
+        "test_evaluated": true
+      },
+      "huber": {
+        "alpha": 1.0,
+        "val_mae": 49.89910788187623,
+        "val_rmse": 134.7425862580494,
+        "test_mae": 52.0224382922389,
+        "test_rmse": 142.60532437099752,
+        "test_evaluated": true
+      }
+    }
+  },
+  "4": {
+    "fold": 4,
+    "methods": {
+      "ridge": {
+        "alpha": 1000.0,
+        "val_mae": 65.65696435354887,
+        "val_rmse": 151.76003436389382,
+        "test_mae": 63.018824759598566,
+        "test_rmse": 115.42663066517082,
+        "test_evaluated": true
+      },
+      "huber": {
+        "alpha": 1.0,
+        "val_mae": 46.971908590179055,
+        "val_rmse": 151.7503778101247,
+        "test_mae": 44.824742854386585,
+        "test_rmse": 118.60213317295684,
+        "test_evaluated": true
+      }
+    }
+  }
+}

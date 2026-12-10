@@ -1,0 +1,9 @@
+{
+  "event": "aborted_before_test_read",
+  "timestamp": "2026-11-30T21:40:51+08:00",
+  "reason": "eval_v1_sealed.py failed at build_dataset(include_test=...) because an older train_cgcnn_fixed.py in the CGCNN checkout shadowed the workspace copy.",
+  "test_was_read": false,
+  "evidence": "Failure occurred before test_set was constructed; no test_predictions.csv or v1_test output was produced.",
+  "replacement_seal": "sealed/v1_stratified_v1.1/seal.json",
+  "action": "Old ledger remains append-only; a new v1.1 seal was created for the corrected evaluation."
+}

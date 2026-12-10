@@ -1,0 +1,17 @@
+{
+  "version": "v0",
+  "status": "contaminated",
+  "created_at": "2026-11-29T22:10:00+08:00",
+  "split_dir": "/home/Wzx/matbench-wsp/data/splits",
+  "reason": "v0 test was used for baseline/Huber/Ridge comparison, tail diagnosis, threshold and rule exploration, and LLM candidate screening.",
+  "allowed_use": "descriptive re-analysis only; not confirmatory evidence for new methods",
+  "forbidden_use": [
+    "selecting checkpoints, alpha, tail weights, quantiles, or edit rules",
+    "claiming new-method effectiveness",
+    "re-sealing v0 as a blind test"
+  ],
+  "replacement": [
+    "sealed/v1_stratified/seal.json",
+    "sealed/v1_group/seal.json"
+  ]
+}

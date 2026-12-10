@@ -1,0 +1,34 @@
+{
+  "version": "v2_stratified",
+  "created_at": "2026-11-30T23:04:39.520729+08:00",
+  "split_dir": "C:\\Users\\HP\\WorkBuddy\\2026-11-05-21-50-27\\data\\splits_v2_stratified",
+  "n_test": 636,
+  "n_unique": 636,
+  "test_union_sha256": "c0c6770e6bb1052a2f36a484e6115d390b650acec39edb04cdb0211f966df3f1",
+  "folds": {
+    "fold_0_test.csv": {
+      "n": 128,
+      "sha256": "d347e8840a63642448a407e344b3529f828c599201911388059c6cfe10151458"
+    },
+    "fold_1_test.csv": {
+      "n": 127,
+      "sha256": "e17247879de87ab9cfec73bab76b42baee7c2c7a30f5a8338bc407547bb0dc80"
+    },
+    "fold_2_test.csv": {
+      "n": 127,
+      "sha256": "a76b9632b803162df95f21b829745b1361fdf042c5c36fe2d6117fddaf0c8679"
+    },
+    "fold_3_test.csv": {
+      "n": 127,
+      "sha256": "08049b83755eae717e216a7792aa5a2e8abf5324194e3c818b0cbfce2bee8efd"
+    },
+    "fold_4_test.csv": {
+      "n": 127,
+      "sha256": "186db86d12e894ced02c6e6eab5f5192c369584e07a69ce2aaa4f9cee26e8a3b"
+    }
+  },
+  "prereg": "C:\\Users\\HP\\WorkBuddy\\2026-11-05-21-50-27\\eval\\preregistration_v2.md",
+  "prereg_sha256": "b4b5e5115c01c84db523dd5ae5ce3113f5783644febdc4b8a99458b68fbc8d7c",
+  "status": "sealed",
+  "rule": "test may be read only once by an approved final evaluator"
+}

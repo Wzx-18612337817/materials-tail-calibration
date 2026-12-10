@@ -1,0 +1,34 @@
+{
+  "version": "v3_stratified",
+  "created_at": "2026-12-03T20:49:16.524030+08:00",
+  "split_dir": "C:\\Users\\HP\\WorkBuddy\\materials research\\data\\splits_v3_stratified",
+  "n_test": 636,
+  "n_unique": 636,
+  "test_union_sha256": "c0c6770e6bb1052a2f36a484e6115d390b650acec39edb04cdb0211f966df3f1",
+  "folds": {
+    "fold_0_test.csv": {
+      "n": 128,
+      "sha256": "1a90b8bf6eb3218df9974b2102bdeae0192d9d10d3584915abe2c15872583459"
+    },
+    "fold_1_test.csv": {
+      "n": 127,
+      "sha256": "749be084368d3d66fdf5a456c847ba7038e41d6d9ea76db24c30772ccfb57de5"
+    },
+    "fold_2_test.csv": {
+      "n": 127,
+      "sha256": "74a8dd1e875f5438990a460369a37d043d54c78e8a06b8bde16a225ca6f244e1"
+    },
+    "fold_3_test.csv": {
+      "n": 127,
+      "sha256": "b2ce75f48562bdb90690666bc20510dc5aba097daccd87d28241faf5f9303c04"
+    },
+    "fold_4_test.csv": {
+      "n": 127,
+      "sha256": "93aa3c6daf338831cb7b6e11596dad9dfe547f42790f52a462bd47f1ab4a761e"
+    }
+  },
+  "prereg": "C:\\Users\\HP\\WorkBuddy\\materials research\\eval\\preregistration_v3.md",
+  "prereg_sha256": "06c53862000ba6ae88cea7c3cf8fd1aafc3bcf5f5a971e59c2a94982025ecaed",
+  "status": "sealed",
+  "rule": "test may be read only once by an approved final evaluator"
+}

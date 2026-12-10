@@ -1,0 +1,68 @@
+{
+  "scheme": "stratified",
+  "seed": 20261210,
+  "n_folds": 5,
+  "n_samples": 636,
+  "fold_sizes": [
+    {
+      "fold": 0,
+      "train": 380,
+      "val": 128,
+      "test": 128
+    },
+    {
+      "fold": 1,
+      "train": 380,
+      "val": 129,
+      "test": 127
+    },
+    {
+      "fold": 2,
+      "train": 380,
+      "val": 129,
+      "test": 127
+    },
+    {
+      "fold": 3,
+      "train": 381,
+      "val": 128,
+      "test": 127
+    },
+    {
+      "fold": 4,
+      "train": 381,
+      "val": 128,
+      "test": 127
+    }
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "test_n": 128,
+      "test_ids_sha256": "f4bafa5d10e90fd1e58c4907bf2124177abb6c85fac5323212b3c18fbcb435c6"
+    },
+    {
+      "fold": 1,
+      "test_n": 127,
+      "test_ids_sha256": "5b94b00c41c3daf1db73c86ea9db9d9b90397afabbc81f0e023ae0f18dbd2b39"
+    },
+    {
+      "fold": 2,
+      "test_n": 127,
+      "test_ids_sha256": "38548b988a596fa6cb3331a759e68f8bbc84644d76820f4ff9cec99d33d8ea23"
+    },
+    {
+      "fold": 3,
+      "test_n": 127,
+      "test_ids_sha256": "33120786c8dd75136e5b2c15afd3f96eb779dcc678dcdc15c46ad87c7e28650d"
+    },
+    {
+      "fold": 4,
+      "test_n": 127,
+      "test_ids_sha256": "080866d06693edbf5bbd4f0f070fedc4e41043df20d7b17521e9026ba9a03952"
+    }
+  ],
+  "test_union_n": 636,
+  "test_union_sha256": "c0c6770e6bb1052a2f36a484e6115d390b650acec39edb04cdb0211f966df3f1",
+  "test_union_unique": true
+}
