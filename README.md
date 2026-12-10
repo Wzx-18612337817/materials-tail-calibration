@@ -1,5 +1,7 @@
 # 稳健末层校正 / JDFT2D 代码发布包
 
+公开仓库：https://github.com/Wzx-18612337817/materials-tail-calibration
+
 对应论文草稿：
 
 ```text
