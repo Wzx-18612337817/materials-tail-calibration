@@ -2,14 +2,16 @@
 """Read-only checks for the paper. Uses only the Python standard library.
 
 No trainer, model, bootstrap, group holdout, or sealed evaluator is called.
-All input paths are an allowlist of already-reported evaluations.
+The default checks only read published files. --v2-alpha compares an optional
+additional parameter summary without substituting it for the frozen record.
 """
+import argparse
 import csv
 import hashlib
 import json
 from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
-from math import floor
+from math import floor, isfinite
 from pathlib import Path
 from statistics import mean
 
@@ -121,12 +123,86 @@ def hit(y,pred,k):
     count=len(top(y)&top(pred))
     return [str(count),fmt(Decimal(count)/k,4),fmt(Decimal(count*len(y))/(k*k),2)]
 
-def check_params():
+def read_v2_alphas(path):
+    """Accept both Huber keys used in v2. Ridge is a distinct parameter."""
+    summary = read(path)
+    check(isinstance(summary, dict), f"{path}: expected a v2 parameter object")
+    outer = summary.get("outer")
+    check(isinstance(outer, dict) and set(outer) == set("01234"),
+          f"{path}: expected exactly five v2 outer folds, 0 through 4")
+    values = []
+    for fold in range(5):
+        row = outer[str(fold)]
+        context = f"{path}: v2 fold {fold}"
+        check(isinstance(row, dict), context + " must be an object")
+        keys = [k for k in ("selected_alpha", "selected_huber_alpha") if k in row]
+        check(keys, context + " missing Huber alpha")
+        for key in keys:
+            value = row[key]
+            check((type(value) is int or (isinstance(value, float) and isfinite(value)))
+                  and value > 0,
+                  f"{context}: invalid {key}")
+        if len(keys) == 2:
+            check(row[keys[0]] == row[keys[1]],
+                  context + " conflicting selected_alpha and selected_huber_alpha")
+        values.append(row[keys[0]])
+    return values
+
+
+def v2_ids(folder, fold, subset):
+    path = folder / f"fold_{fold}_{subset}.csv"
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        ids = [r["cif_id"] for r in csv.DictReader(stream)]
+    unique = set(ids)
+    check(ids and all(ids) and len(unique) == len(ids),
+          f"{path}: missing or repeated material ID")
+    return unique
+
+
+def check_v2_overlap():
+    """Check split provenance using IDs only in the published v2 split files."""
+    splits = ROOT / "splits"
+    group = splits / "splits_v2_group"
+    strat = splits / "splits_v2_stratified"
+    seen, shared, counts = set(), set(), []
+    for fold in range(5):
+        test = v2_ids(group, fold, "test")
+        train = v2_ids(group, fold, "train")
+        val = v2_ids(group, fold, "val")
+        check(test.isdisjoint(train | val | seen) and train.isdisjoint(val),
+              f"v2 group fold {fold}: overlapping partitions or repeated test ID")
+        seen.update(test)
+        folder = splits / "splits_v2_inner" / f"outer_{fold}"
+        inner = set()
+        for j in range(4):
+            block = v2_ids(folder, j, "val")
+            check(inner.isdisjoint(block), f"v2 outer {fold}: repeated inner validation ID")
+            inner.update(block)
+        dev = v2_ids(strat, fold, "train") | v2_ids(strat, fold, "val")
+        strat_test = v2_ids(strat, fold, "test")
+        check(inner == dev and dev.isdisjoint(strat_test),
+              f"v2 outer {fold}: stratified development IDs")
+        check(test | train | val == dev | strat_test and len(test | train | val) == 636,
+              f"v2 outer {fold}: inconsistent material universe")
+        overlap = test & inner
+        shared.update(overlap)
+        counts.append(len(overlap))
+    check(counts == [99, 107, 103, 103, 99] and len(shared) == 511 and len(seen) == 636,
+          "v2 group-test / stratified inner-validation overlap differs from the paper")
+    print(f"v2 group test vs. same-index stratified inner validation: "
+          f"{counts}, {len(shared)}/{len(seen)} shared IDs. No within-group split overlap.")
+
+
+def check_params(extra_v2=None):
     summary=rows(ART/"fold_choices.csv")
     configs=rows(ART/"archived_training_configs.csv")
     check(len(configs)==45,"config records")
     check(len(rows(ART/"v1_control_choices.csv"))==15,"v1 selections")
     check(len(summary)==5,"choices")
+    v2 = read_v2_alphas(ART / "v2_inner_selected_alpha.json")
+    if extra_v2 is not None:
+        check(read_v2_alphas(extra_v2) == v2, "extra v2 Huber alphas differ from the archive")
+        print("Additional v2 Huber alpha values agree with the frozen five-fold record.")
     for i,a in enumerate(summary):
         k=str(i)
         alpha=read(ART/"v3_inner_selected_alpha_3seed.json")["outer"][k]
@@ -135,7 +211,7 @@ def check_params():
         check([float(a["v3_alpha_huber"]),float(a["v3_alpha_ridge"])]==[alpha["selected_huber_alpha"],alpha["selected_ridge_alpha"]]==[100,10 if i==0 else 100],"fold-specific alpha")
         for name in ("v2","v3"):
             check(int(a[name+"_epochs"])==read(ART/(name+"_inner_selected_epochs.json"))["outer"][k]["selected_epochs"],"epochs")
-        check(float(a["v2_alpha_huber"])==read(ART/"v2_inner_selected_alpha.json")["outer"][k]["selected_alpha"],"v2 alpha")
+        check(a["fold"] == k and float(a["v2_alpha_huber"]) == v2[i], "v2 alpha")
         check(float(a["v3_threshold"])==g["score_threshold"] and not g["fallback_no_gate"],"gate threshold")
         for field in ("f","beta","clip"):
             check(float(a["v3_"+field])==g["chosen"][field],"gate setting")
@@ -199,7 +275,12 @@ def tables():
     return t
 
 def main():
-    check_params()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--v2-alpha", type=Path,
+                        help="Also compare a separate v2 alpha summary against the archive")
+    args = parser.parse_args()
+    check_params(args.v2_alpha)
+    check_v2_overlap()
     t=tables()
     for n,table in t.items():
         with (TABLES/f"table{n}.csv").open(encoding="utf-8-sig",newline="") as f:

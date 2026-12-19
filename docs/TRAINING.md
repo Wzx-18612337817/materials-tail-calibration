@@ -91,9 +91,22 @@ python scripts/eval/v3_select_gate.py \
 ## 其他评估
 
 - v1 各折使用三个种子，原始模型来自外层验证误差最小的检查点，回归头在外层验证集选参。选择见 `artifacts/v1_control_choices.csv`。
-- v2 先用四个内层折确定外层训练预算与 Huber α。外层训练从预算内选择验证误差最小的检查点。分组评估沿用分层预算和 α。`artifacts/archived_training_configs.csv` 同时保留预算和实际最优轮数。v2 头部控制记录采用 `artifacts/v2_inner_selected_alpha.json` 中的 `selected_alpha`。
+- v2 先用四个内层折确定外层训练预算与 Huber α。外层训练从预算内选择验证误差最小的检查点。分组评估沿用分层预算和 α。`artifacts/archived_training_configs.csv` 同时保留预算和实际最优轮数。v2 逐折 Huber α 见 `artifacts/v2_inner_selected_alpha.json` 的 `selected_alpha`。两套划分之间的材料重叠见[逐折核对](REPRODUCIBILITY.md)。
 - 选择器所需的 `screen/artifacts/panel_v2strat_oof_material.csv`、理想选择摘要及选择器输出已随包提供。`scripts/eval/grouped_selector_ceiling.py` 会重新拟合随机森林，`scripts/eval/oracle_ceiling.py` 会重新抽样。它们只是历史实现，使用只读入口即可验证既有结果。
 - phonons 数据转换时使用 `data/matbench_phonons.json.gz` 与 `--target "last phdos peak"`。分层划分在 `splits/splits_v4_phonons_stratified/`。五折各使用种子 0，验证集选择检查点及 α。缺少最终逐折选择记录，归档支持对已保存预测的核对，不能保证重建全部训练细节。
 
 历史脚本保留部分原工作环境的默认路径。独立复现时请显式指定输入、模型和输出路径。未执行的分组测试不在本文复现范围内。
 
+## v2 选参文件的兼容性
+
+每个外层折的 Huber 参数在历史文件中名为 `selected_alpha`，部分后续脚本输出为 `selected_huber_alpha`。当前核验程序接受任一名称。两者同时出现时，必须是相同的正有限数。它不会把 `selected_ridge_alpha` 当作 Huber 参数。五折历史值依次为 10、100、100、100、100。
+
+若已有一份独立生成的参数摘要，可在包根目录执行下列只读核对。`--v2-alpha` 指定的文件会与冻结记录比较，不能替换冻结输入。字段冲突、缺折、数值无效或参数与归档不符时程序会报告错误。默认核对主表仍只需 `python scripts/verify_paper.py`。
+
+```bash
+python scripts/verify_paper.py --v2-alpha recomputed/v2_inner_selected_alpha.json
+```
+
+独立重建时，`scripts/eval/select_inner_alpha.py` 的 `--root` 指向已有的 5 × 4 份控制组摘要（`outer_i/inner_j/controls/summary.json`），默认输入目录为 `recomputed/cgcnn_v2_inner/`。这些训练中间文件未随包分发。默认输出为 `recomputed/v2_inner_selected_alpha.json`，每折同时写入两个 Huber 字段和单独的 Ridge 字段。可用 `--out` 指定新的文件名。程序拒绝覆盖已有文件。输出格式的修订未改变历史选参规则。
+
+要检查字段兼容性和文件保护，可运行 `python -B tests/test_v2_alpha.py`。测试只使用临时目录中的示例 JSON，无需模型、外部数据或网络。
