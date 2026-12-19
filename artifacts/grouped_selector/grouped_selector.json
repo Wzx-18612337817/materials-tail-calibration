@@ -1,0 +1,91 @@
+{
+  "setting": "material-grouped GroupKFold; selector predicts AE and picks min",
+  "folds": 5,
+  "methods": {
+    "baseline": {
+      "mae": 50.86686093892658,
+      "rmse": 125.35322511508649,
+      "top10_mae": 261.4266540710937,
+      "top5_mae": 401.72831207999997,
+      "severe": 51
+    },
+    "huber": {
+      "mae": 47.44805751367501,
+      "rmse": 123.310005856503,
+      "top10_mae": 245.07642594921873,
+      "top5_mae": 379.76994355656257,
+      "severe": 47
+    },
+    "tail": {
+      "mae": 51.348734132962754,
+      "rmse": 121.38255525895154,
+      "top10_mae": 224.96158251578123,
+      "top5_mae": 357.89469117937506,
+      "severe": 41
+    }
+  },
+  "selector": {
+    "mae": 47.498327834319674,
+    "rmse": 123.15401568246722,
+    "top10_mae": 244.1841335703125,
+    "top5_mae": 376.02213390500003,
+    "severe": 46
+  },
+  "fold_details": [
+    {
+      "fold": 0,
+      "n_train": 508,
+      "n_val": 128,
+      "counts": {
+        "baseline": 14,
+        "huber": 95,
+        "tail": 19
+      }
+    },
+    {
+      "fold": 1,
+      "n_train": 509,
+      "n_val": 127,
+      "counts": {
+        "baseline": 20,
+        "huber": 93,
+        "tail": 14
+      }
+    },
+    {
+      "fold": 2,
+      "n_train": 509,
+      "n_val": 127,
+      "counts": {
+        "baseline": 27,
+        "huber": 93,
+        "tail": 7
+      }
+    },
+    {
+      "fold": 3,
+      "n_train": 509,
+      "n_val": 127,
+      "counts": {
+        "baseline": 9,
+        "huber": 107,
+        "tail": 11
+      }
+    },
+    {
+      "fold": 4,
+      "n_train": 509,
+      "n_val": 127,
+      "counts": {
+        "baseline": 14,
+        "huber": 99,
+        "tail": 14
+      }
+    }
+  ],
+  "oracle_reference": {
+    "constrained_top10": 216.58775386359375,
+    "constrained_overall": 46.35477035200835,
+    "note": "label-based upper bound from oracle_ceiling.py, not deployable"
+  }
+}

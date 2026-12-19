@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-11-30T21:46:18.703936+08:00",
+  "seal_version": "v1_stratified_v1.1",
+  "seal_sha256": "0c308ebc0476a7bfc7858e43f510a4f6f2da08883b130634a0a78b56e624a323",
+  "methods": [
+    "baseline",
+    "huber",
+    "tail_aware"
+  ],
+  "n_prediction_rows": 5724,
+  "predictions_sha256": "2ec11f4dab785e7b83dd3a7e512d8364a903efe99188db09bb24e0bcd856da40",
+  "metrics_sha256": "8025f0599dd5e1d039aa0d350bb968bba99e985ba0603ab3143ccc403b82c6d1"
+}

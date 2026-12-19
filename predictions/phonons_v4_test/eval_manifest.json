@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-12-10T22:54:46.611332+08:00",
+  "seal_version": "v4_phonons_stratified",
+  "seal_sha256": "15431ccf9a9f105624091dfe337d5ec75f76665f14a97453215f078a56672583",
+  "predictions_sha256": "d04a2032a4036bafcd6eca1da40fce3bb4624dfadb951ecef59d14194492190f",
+  "metrics_sha256": "137957bb65a766c79d86c74065106eeba61f046a1c78562c1e4df55503b489d9",
+  "n_rows": 3795
+}

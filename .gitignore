@@ -1,0 +1,10 @@
+# Keep unassessed material-group splits, seals and outputs local.
+# JDFT2D v2 group already contributed to the published sensitivity analysis.
+*v1_group*
+*v3_group*
+*v4_group*
+*phonons*group*
+*group*phonons*
+*group_v1*
+*group_v3*
+*group_v4*

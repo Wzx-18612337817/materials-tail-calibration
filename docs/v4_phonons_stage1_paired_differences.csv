@@ -1,0 +1,10 @@
+contrast,metric,estimate,ci_lower,ci_upper,ci_level,unit,source
+Huber-Baseline,mae_overall,-5.343,-8.101,-2.780,95%,cm^-1,reports/v4_phonons_stage1.md
+Huber-Baseline,top10_mae,-28.640,-52.27,-7.15,95%,cm^-1,reports/v4_phonons_stage1.md
+Huber-Baseline,top5_mae,-36.370,-79.45,1.95,95%,cm^-1,reports/v4_phonons_stage1.md
+Tail-Baseline,mae_overall,-3.473,-6.330,-0.778,95%,cm^-1,reports/v4_phonons_stage1.md
+Tail-Baseline,top10_mae,-30.750,-54.36,-8.83,95%,cm^-1,reports/v4_phonons_stage1.md
+Tail-Baseline,top5_mae,-45.850,-90.79,-5.02,95%,cm^-1,reports/v4_phonons_stage1.md
+Tail-Huber,mae_overall,1.870,0.235,3.473,95%,cm^-1,reports/v4_phonons_stage1.md
+Tail-Huber,top10_mae,-2.110,-14.70,9.52,95%,cm^-1,reports/v4_phonons_stage1.md
+Tail-Huber,top5_mae,-9.480,-32.95,11.83,95%,cm^-1,reports/v4_phonons_stage1.md

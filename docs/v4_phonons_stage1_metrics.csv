@@ -1,0 +1,28 @@
+metric,method,value,unit,definition,source
+mae_overall,Baseline,87.046,cm^-1,all 1265 test materials,reports/v4_phonons_stage1.md
+mae_overall,Huber,81.703,cm^-1,all 1265 test materials,reports/v4_phonons_stage1.md
+mae_overall,Tail,83.573,cm^-1,all 1265 test materials,reports/v4_phonons_stage1.md
+top10_mae,Baseline,303.505,cm^-1,per-fold q90 groups pooled; n=130,reports/v4_phonons_stage1.md
+top10_mae,Huber,274.865,cm^-1,per-fold q90 groups pooled; n=130,reports/v4_phonons_stage1.md
+top10_mae,Tail,272.750,cm^-1,per-fold q90 groups pooled; n=130,reports/v4_phonons_stage1.md
+top5_mae,Baseline,433.339,cm^-1,per-fold q95 groups pooled; n=65,reports/v4_phonons_stage1.md
+top5_mae,Huber,396.969,cm^-1,per-fold q95 groups pooled; n=65,reports/v4_phonons_stage1.md
+top5_mae,Tail,387.489,cm^-1,per-fold q95 groups pooled; n=65,reports/v4_phonons_stage1.md
+severe_underprediction,Baseline,122,count,error below -100; report definition,reports/v4_phonons_stage1.md
+severe_underprediction,Huber,118,count,error below -100; report definition,reports/v4_phonons_stage1.md
+severe_underprediction,Tail,122,count,error below -100; report definition,reports/v4_phonons_stage1.md
+precision_at_32,Baseline,0.6875,fraction,top predicted 32,reports/v4_phonons_stage1.md
+precision_at_32,Huber,0.7500,fraction,top predicted 32,reports/v4_phonons_stage1.md
+precision_at_32,Tail,0.7188,fraction,top predicted 32,reports/v4_phonons_stage1.md
+recall_at_32,Baseline,0.6875,fraction,high-value set recovered at k=32,reports/v4_phonons_stage1.md
+recall_at_32,Huber,0.7500,fraction,high-value set recovered at k=32,reports/v4_phonons_stage1.md
+recall_at_32,Tail,0.7188,fraction,high-value set recovered at k=32,reports/v4_phonons_stage1.md
+enrichment_at_32,Baseline,27.18,ratio,precision enrichment over random selection,reports/v4_phonons_stage1.md
+enrichment_at_32,Huber,29.65,ratio,precision enrichment over random selection,reports/v4_phonons_stage1.md
+enrichment_at_32,Tail,28.41,ratio,precision enrichment over random selection,reports/v4_phonons_stage1.md
+precision_at_64,Baseline,0.7969,fraction,top predicted 64,reports/v4_phonons_stage1.md
+precision_at_64,Huber,0.8125,fraction,top predicted 64,reports/v4_phonons_stage1.md
+precision_at_64,Tail,0.8125,fraction,top predicted 64,reports/v4_phonons_stage1.md
+precision_at_127,Baseline,0.8504,fraction,top predicted 127,reports/v4_phonons_stage1.md
+precision_at_127,Huber,0.8583,fraction,top predicted 127,reports/v4_phonons_stage1.md
+precision_at_127,Tail,0.8504,fraction,top predicted 127,reports/v4_phonons_stage1.md

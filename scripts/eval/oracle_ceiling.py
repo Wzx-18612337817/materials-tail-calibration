@@ -15,8 +15,9 @@ from pathlib import Path
 
 import numpy as np
 
-DEFAULT_PANEL = Path("C:/Users/HP/WorkBuddy/materials research/screen/artifacts/panel_v2strat_oof_material.csv")
-DEFAULT_OUT = Path("C:/Users/HP/WorkBuddy/materials research/artifacts/oracle_v2")
+PACKAGE_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_PANEL = PACKAGE_ROOT / "screen/artifacts/panel_v2strat_oof_material.csv"
+DEFAULT_OUT = PACKAGE_ROOT / "recomputed/oracle_v2"
 Q90 = 199.98543548583984
 Q95 = 322.635
 B = 10000

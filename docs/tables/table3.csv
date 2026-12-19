@@ -1,0 +1,6 @@
+method,mae,top10pct_mae,top5pct_mae,severe_count
+baseline,50.867,261.427,401.728,51
+huber,47.448,245.076,379.770,47
+tail,51.349,224.962,357.895,41
+oracle,46.355,216.588,346.339,39
+selector,47.498,244.184,376.022,46

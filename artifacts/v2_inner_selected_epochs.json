@@ -1,0 +1,135 @@
+{
+  "rule": "median of four inner best_epoch values, rounded",
+  "outer": {
+    "0": {
+      "inner": [
+        {
+          "inner": 0,
+          "best_epoch": 30,
+          "val_mae": 47.95414927625281
+        },
+        {
+          "inner": 1,
+          "best_epoch": 28,
+          "val_mae": 55.619138612521915
+        },
+        {
+          "inner": 2,
+          "best_epoch": 30,
+          "val_mae": 43.99324271434874
+        },
+        {
+          "inner": 3,
+          "best_epoch": 28,
+          "val_mae": 40.04478662304111
+        }
+      ],
+      "median_best_epoch": 29.0,
+      "selected_epochs": 29
+    },
+    "1": {
+      "inner": [
+        {
+          "inner": 0,
+          "best_epoch": 12,
+          "val_mae": 46.59273871779442
+        },
+        {
+          "inner": 1,
+          "best_epoch": 23,
+          "val_mae": 61.03429664870885
+        },
+        {
+          "inner": 2,
+          "best_epoch": 9,
+          "val_mae": 58.06567267170102
+        },
+        {
+          "inner": 3,
+          "best_epoch": 27,
+          "val_mae": 49.982217873175316
+        }
+      ],
+      "median_best_epoch": 17.5,
+      "selected_epochs": 18
+    },
+    "2": {
+      "inner": [
+        {
+          "inner": 0,
+          "best_epoch": 3,
+          "val_mae": 56.330664590001106
+        },
+        {
+          "inner": 1,
+          "best_epoch": 15,
+          "val_mae": 47.677951377105174
+        },
+        {
+          "inner": 2,
+          "best_epoch": 29,
+          "val_mae": 51.159288729269676
+        },
+        {
+          "inner": 3,
+          "best_epoch": 2,
+          "val_mae": 59.00750251830093
+        }
+      ],
+      "median_best_epoch": 9.0,
+      "selected_epochs": 9
+    },
+    "3": {
+      "inner": [
+        {
+          "inner": 0,
+          "best_epoch": 17,
+          "val_mae": 52.85934413028008
+        },
+        {
+          "inner": 1,
+          "best_epoch": 25,
+          "val_mae": 51.199563256398896
+        },
+        {
+          "inner": 2,
+          "best_epoch": 12,
+          "val_mae": 54.15035435533899
+        },
+        {
+          "inner": 3,
+          "best_epoch": 29,
+          "val_mae": 38.921809754033724
+        }
+      ],
+      "median_best_epoch": 21.0,
+      "selected_epochs": 21
+    },
+    "4": {
+      "inner": [
+        {
+          "inner": 0,
+          "best_epoch": 28,
+          "val_mae": 64.3788182343269
+        },
+        {
+          "inner": 1,
+          "best_epoch": 28,
+          "val_mae": 41.76237995136441
+        },
+        {
+          "inner": 2,
+          "best_epoch": 11,
+          "val_mae": 48.57847649281419
+        },
+        {
+          "inner": 3,
+          "best_epoch": 12,
+          "val_mae": 53.31154215054249
+        }
+      ],
+      "median_best_epoch": 20.0,
+      "selected_epochs": 20
+    }
+  }
+}

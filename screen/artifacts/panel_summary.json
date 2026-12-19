@@ -1,0 +1,40 @@
+{
+  "q90": 199.98543333333308,
+  "q95": 322.6349562499999,
+  "n_high90": 64,
+  "n_high95": 32,
+  "panels": {
+    "v1strat_val_material": {
+      "n": 440,
+      "n_high90": 49,
+      "n_high95": 23,
+      "provenance": "v1 stratified outer-val predictions (3 seeds x 5 folds); outer-val was used for epoch/alpha selection in the original runs"
+    },
+    "v2strat_oof_material": {
+      "n": 636,
+      "n_high90": 64,
+      "n_high95": 32,
+      "provenance": "v2 stratified inner-CV OOF; balanced base_outer=(test_fold+1)%5; each material predicted by a model that never trained on it"
+    },
+    "v2strat_val_material": {
+      "n": 441,
+      "n_high90": 41,
+      "n_high95": 20,
+      "provenance": "v2 stratified outer-val predictions (1 seed); outer-val used for epoch selection"
+    },
+    "v2group_val_material": {
+      "n": 159,
+      "n_high90": 9,
+      "n_high95": 3,
+      "provenance": "v2 group outer-val predictions (1 seed); group val material sets overlap heavily across folds"
+    }
+  },
+  "forbidden_inputs_not_read": [
+    "sealed/*/seal.json test ids",
+    "frozen/v1_test_v1.1 predictions",
+    "frozen/v2_test predictions",
+    "frozen/v2_group_test predictions",
+    "wsl_archive/runs/jdft2d/cgcnn_v2_test/*",
+    "wsl_archive/runs/jdft2d/cgcnn_v2_group_test/*"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "scheme": "stratified",
+  "dataset": "matbench_phonons",
+  "target": "last phdos peak",
+  "seed": 20261215,
+  "n_folds": 5,
+  "n_samples": 1265,
+  "fold_sizes": [
+    {
+      "fold": 0,
+      "train": 760,
+      "val": 252,
+      "test": 253
+    },
+    {
+      "fold": 1,
+      "train": 760,
+      "val": 252,
+      "test": 253
+    },
+    {
+      "fold": 2,
+      "train": 760,
+      "val": 252,
+      "test": 253
+    },
+    {
+      "fold": 3,
+      "train": 760,
+      "val": 252,
+      "test": 253
+    },
+    {
+      "fold": 4,
+      "train": 760,
+      "val": 252,
+      "test": 253
+    }
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "test_n": 253,
+      "test_ids_sha256": "31f86a761e7ca2e053103383f0187660c09d0cbeef7c9792ee5e84981ce867ac"
+    },
+    {
+      "fold": 1,
+      "test_n": 253,
+      "test_ids_sha256": "a2a91b03d0ca750c401d89fe1e2cc690c6450d735cf9b6d4a7c75464cfe085a7"
+    },
+    {
+      "fold": 2,
+      "test_n": 253,
+      "test_ids_sha256": "d2d248d37c6c105a12643b0bd4f6dace9ac0cfd4c1a77a463c75e77d3a1f7a2f"
+    },
+    {
+      "fold": 3,
+      "test_n": 253,
+      "test_ids_sha256": "e35c2d9e79a6f71dc4f81fe180500c73b6b02088c3aca312f973cfb0399cdee4"
+    },
+    {
+      "fold": 4,
+      "test_n": 253,
+      "test_ids_sha256": "84a9d21e2a191c018f7178e5193fb066fefc432a9ec4eb6a8f537ffb0ee554ca"
+    }
+  ],
+  "test_union_n": 1265,
+  "test_union_sha256": "fd4f8d4bc492388e05cbf1e50388643d76e3792d7c4e5a84ae3ed5c0f8c1d2ce",
+  "test_union_unique": true
+}

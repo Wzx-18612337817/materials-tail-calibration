@@ -1,0 +1,9 @@
+evaluation,method,mae,top10pct_mae,top5pct_mae
+v1,baseline,50.372,255.987,398.197
+v1,huber,44.967,255.198,400.534
+v2strat,baseline,57.098,316.356,481.614
+v2strat,huber,53.694,282.835,449.274
+v2group,baseline,57.902,338.095,508.473
+v2group,huber,49.136,276.936,442.522
+v3,baseline,51.588,231.601,362.558
+v3,huber,46.017,238.243,374.050

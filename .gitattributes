@@ -1,0 +1,3 @@
+# Archived runs use different line endings. Their SHA-256 records cover raw bytes.
+# Keep checkout, source archive and reproduction package identical on every OS.
+* -text

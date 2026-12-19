@@ -1,283 +1,52 @@
-# 稳健末层校正 / JDFT2D 代码发布包
+# 稳健末层校正能否改善材料性质预测的高值尾部？
 
-公开仓库：https://github.com/Wzx-18612337817/materials-tail-calibration
+副标题为“CGCNN 在 JDFT2D 多套划分与 Matbench phonons 上的实证研究”。作者为王子轩（Zixuan Wang），单位为北京信息科技大学计算机学院。
 
-对应论文草稿：
+本归档提供论文用到的五项已完成评估、开发面板、选参记录和表格核对工具。上游项目为 [materials-tail-calibration](https://github.com/Wzx-18612337817/materials-tail-calibration)。远端版本可能与本地归档不同，请以同一份归档中的程序、协议和数据为一组核对。
 
-```text
-稳健末层校正能否改善材料性质预测的高值尾部？
-——基于 CGCNN/JDFT2D 的多划分封存评估
-```
+## 1. 快速核对论文数字
 
-本发布包只包含**代码、数据划分、冻结预测、seal/ledger 与结果表**，不包含模型 checkpoint，避免把数 GB 的训练产物放进代码仓库。
-
-## 1. 研究结论摘要
-
-- Huber 末层校正能在 v1/v2/v3 上稳定降低整体 MAE。
-- Huber 的高值尾部收益随数据划分改变：v1 阴性、v2 阳性、v3 阴性。
-- TailGate 在 v3 封存测试上未通过整体非劣性，top-10 只修复 Huber 的尾部退化，没有超过 baseline。
-- 受约束 oracle 在 v2 OOF 上存在尾部空间，但按材料分组的 selector 无法用可部署特征接近该空间。
-
-这不是一个“新方法成功”的发布包，而是一个带负结果和封存评测流程的研究归档。
-
-## 2. 目录
-
-```text
-code_release/
-├── README.md
-├── requirements.txt
-├── THIRD_PARTY.md
-├── scripts/
-│   ├── train_cgcnn_fixed.py
-│   ├── calibration_controls.py
-│   ├── tail_aware_controls.py
-│   ├── evaluate_cgcnn.py
-│   ├── convert_matbench_to_cgcnn.py
-│   └── eval/
-├── data/
-│   ├── matbench_jdft2d.json.gz
-│   ├── id_prop.csv
-│   └── atom_init.json
-├── splits/
-│   ├── splits_v1_stratified/
-│   ├── splits_v1_group/
-│   ├── splits_v2_stratified/
-│   ├── splits_v2_group/
-│   ├── splits_v2_inner/
-│   ├── splits_v3_stratified/
-│   ├── splits_v3_group/
-│   └── splits_v3_inner/
-├── predictions/
-│   ├── v1_test_v1.1/material_level.csv
-│   ├── v2_test/
-│   ├── v2_group_test/
-│   └── v3_test/
-├── frozen/
-├── sealed/
-├── chgnet/
-└── docs/
-```
-
-## 3. 环境
-
-推荐 Linux / WSL2，Python 3.10，PyTorch + CUDA。
+在解压得到的 `code_release` 根目录执行下面一行。需要 Python 3.10 或更高版本，只使用标准库，通常不需要 GPU、网络或模型权重。
 
 ```bash
-conda create -n cgcnn python=3.10 -y
-conda activate cgcnn
-pip install -r requirements.txt
+python scripts/verify_paper.py
 ```
 
-原始实验环境：
+程序以只读方式核对五套记录的测试折、材料 ID 并集、协议、封存日志、预测与指标文件的 SHA-256。随后从既有记录核对五张主表，并检查 v2 与 v3 的选参值。若出现不一致，程序返回非零状态。末行以 `PASS` 开头表示上述核对通过。它不训练模型、不生成新预测、不重做区间估计，不调用封存评估脚本。
 
-```text
-torch 2.11.0+cu128
-CUDA 12.8
-pymatgen
-ase
-scikit-learn
-WSL2 Ubuntu
-NVIDIA RTX 5080 Laptop 16GB
-```
+若使用单独分发的 ZIP，可在解压后的根目录运行 `python scripts/check_bundle.py` 核对包内文件清单。版本控制工作区可能还含未用于本文的历史文件。核对只覆盖清单中的路径。
 
-CPU 也能跑，但 CGCNN 训练会明显变慢。
+## 2. 结果与证据范围
 
-## 4. 准备数据
+在 JDFT2D 的四项评估和 phonons 的分层评估中，Huber 的整体 MAE 均低于原始模型。JDFT2D 的三套方案使用同一批 636 个材料，尾部变化随划分而异。v3 中 TailGate 的整体 MAE 相对 Huber 增加 1.55%，超过 1% 的预设上限。phonons 的前 10% 组差值区间低于零，前 5% 组区间跨越零。这一外部检查只用一个训练种子。
 
-从 Matbench JDFT2D 压缩包生成 CGCNN 输入：
+| 论文位置 | 数字与来源 |
+|---|---|
+| 表 1、图 1 | [四项评估](docs/tables/table1.csv) 与 `predictions/` 下对应材料预测。v1 从三个种子的预测均值开始，v3 的文件已按种子求均值 |
+| 表 2、图 2 | [v3 点估计](docs/tables/table2.csv)、[v3 原始单位配对差](docs/v3_test_results.md)、[门控记录](artifacts/v3_gate/selection.json) |
+| 表 3、图 3 | [v2 折外比较](docs/tables/table3.csv)、[材料面板](screen/artifacts/panel_v2strat_oof_material.csv)、[理想选择](artifacts/oracle_v2/oracle_summary.json)、[材料分组选择器](artifacts/grouped_selector/grouped_selector.json) |
+| 表 4 | [v3 候选命中](docs/tables/table4.csv)，从已保存的预测按名次汇总，属探索性分析 |
+| 表 5 | [phonons 点估计](docs/tables/table5.csv)、[既有配对区间](docs/v4_phonons_stage1_paired_differences.csv) |
+| 附表 A1、A2 | [外层参数](artifacts/fold_choices.csv)、[逐折 MAE](docs/tables/tableA2.csv)、[历史训练配置摘要](artifacts/archived_training_configs.csv) |
+| 第 5.3、5.5 节 | [开发阶段候选](screen/artifacts/final_candidate.json) 中的 `C1_conservative` 与 `chgnet/chgnet_v2_heads/` 中的冻结特征探索 |
+| 复现范围与勘误 | [评估定义、协议差异、原始汇总末位修正](docs/REPRODUCIBILITY.md) |
 
-```bash
-python scripts/convert_matbench_to_cgcnn.py \
-  --input data/matbench_jdft2d.json.gz \
-  --output data/jdft2d \
-  --atom-init data/atom_init.json
-```
+## 3. 文件结构
 
-生成后 `data/jdft2d/` 应包含：
+- `docs/` 保存预注册方案、历史结果说明及按中文终稿口径生成的表格。早期报告中的解释以终稿及勘误为准。
+- `data/` 保存 Matbench 原始压缩数据、JDFT2D 标签和原子特征表。数据转换见 [数据说明](data/README.md)。
+- `splits/` 保存纳入评估的分层、v2 分组及内层划分。`sealed/` 保存对应协议校验值和事件日志。v1 被中止的首次启动与 v1.1 的正式输出分开保留。
+- `predictions/` 保存已评估的 v1.1、v2 分层、v2 分组、v3 分层和 phonons 分层结果。`frozen/` 保存 v1 与 v2 的既有统计。
+- `screen/` 和 `artifacts/` 提供论文使用的开发数据与选择记录。`chgnet/` 只涉及冻结特征探索。
+- `scripts/` 收录训练、选参与评估实现。`scripts/cgcnn/` 保留所需的上游数据与模型模块及其许可。
 
-```text
-0.cif, 1.cif, ...
-id_prop.csv
-atom_init.json
-```
+## 4. 重现范围
 
-`id_prop.csv` 是 `<cif_id>,<target>` 两列，target 为剥离能。
+归档支持在无模型权重的环境中核对主要表格。训练环境、文件路径、按折参数及历史命令见 [训练流程说明](docs/TRAINING.md)。训练说明仅用于记录既有流程。检查论文结果无需执行其中的训练命令。
 
-## 5. 关键结果
+现有记录不足以重新检验 v3 的逐种子稳定性，也不能恢复 phonons 每折最终选取的超参数。未评估的 v3 分组和 phonons 分组不属于随文 ZIP 的内容。程序不会读取这些分组。请勿用已经完成评估的测试材料调参，或覆盖原始记录。
 
-v3 封存测试（材料级）：
+## 5. 许可
 
-| 方法 | 整体 MAE | top-10 | top-5 |
-|---|---:|---:|---:|
-| Baseline | 51.588 | 231.601 | 362.558 |
-| Huber | **46.017** | 238.243 | 374.050 |
-| Tail global | 49.893 | **227.751** | **360.648** |
-| TailGate | 46.730 | 231.886 | 364.478 |
+项目代码采用 [MIT License](LICENSE)。CGCNN 模块保留[上游许可](scripts/cgcnn/LICENSE)。数据与第三方组件的来源和适用范围见 [第三方说明](THIRD_PARTY.md)。
 
-主判定：
-
-```text
-TailGate − Huber 整体 = +0.712，95% CI [+0.137, +1.303]
-相对 = +1.55%
-预注册整体非劣要求：点估计 ≤ +1%，CI 上界 ≤ +2%
-→ S1 失败
-```
-
-详细结果见：
-
-```text
-docs/v3_test_results.md
-frozen/v2_test/results.json
-frozen/v2_group_test/results.json
-predictions/v3_test/v3_test_metrics.csv
-```
-
-## 6. 复现入口
-
-### 6.1 生成划分
-
-```bash
-python scripts/eval/make_splits_v3.py --scheme both
-python scripts/eval/make_inner_splits_v3.py
-```
-
-注意：`make_splits_v3.py` 默认路径是作者本机路径，运行前请把 `DEFAULT_SPLIT` 和输出路径改成你的项目路径。
-
-### 6.2 训练 v3 inner
-
-```bash
-export WORKSPACE=/path/to/code_release
-export DATA_ROOT=/path/to/data/jdft2d
-
-for outer in 0 1 2 3 4; do
-  for inner in 0 1 2 3; do
-    for seed in 0 1 2; do
-      python scripts/train_cgcnn_fixed.py \
-        --data-root "$DATA_ROOT" \
-        --split-dir "$WORKSPACE/splits/splits_v3_inner/outer_${outer}" \
-        --fold "$inner" \
-        --seed "$seed" \
-        --epochs 30 \
-        --no-test \
-        --output-dir "runs/cgcnn_v3_inner/outer_${outer}/inner_${inner}/seed_${seed}"
-    done
-  done
-done
-```
-
-### 6.3 训练 v3 outer
-
-固定 epoch 由 inner 中位数决定；本实验使用：
-
-```text
-outer 0: 22
-outer 1: 28
-outer 2: 16
-outer 3: 13
-outer 4: 24
-```
-
-```bash
-for spec in "0 22" "1 28" "2 16" "3 13" "4 24"; do
-  set -- $spec
-  outer=$1; epochs=$2
-  for seed in 0 1 2; do
-    python scripts/train_cgcnn_fixed.py \
-      --data-root "$DATA_ROOT" \
-      --split-dir "$WORKSPACE/splits/splits_v3_stratified" \
-      --fold "$outer" \
-      --seed "$seed" \
-      --epochs "$epochs" \
-      --no-test \
-      --output-dir "runs/cgcnn_v3/fold_${outer}/seed_${seed}"
-  done
-done
-```
-
-### 6.4 拟合 Huber/Ridge 头
-
-```bash
-for outer in 0 1 2 3 4; do
-  for seed in 0 1 2; do
-    python scripts/eval/v3_fit_heads.py \
-      --checkpoint "runs/cgcnn_v3/fold_${outer}/seed_${seed}/checkpoint.pth.tar" \
-      --data-root "$DATA_ROOT" \
-      --split-dir "$WORKSPACE/splits/splits_v3_stratified" \
-      --fold "$outer" \
-      --seed "$seed" \
-      --alpha-huber 100 \
-      --alpha-ridge 100 \
-      --output-dir "runs/cgcnn_v3/fold_${outer}/seed_${seed}/heads"
-  done
-done
-```
-
-outer0 的 Ridge alpha 是 10，其余为 100；具体见论文。
-
-### 6.5 评估
-
-```bash
-python scripts/eval/v3_sealed_eval.py \
-  --split-dir "$WORKSPACE/splits/splits_v3_stratified" \
-  --seal "$WORKSPACE/sealed/v3_stratified/seal.json" \
-  --runs "runs/cgcnn_v3" \
-  --gate "$WORKSPACE/artifacts/v3_gate/selection.json" \
-  --output "runs/cgcnn_v3_test"
-```
-
-**注意：v3 test 已经开封，不能再用作盲测。**  
-本发布包保留了封存预测，但不应在同一个 test 上继续调参。
-
-## 7. 结果解释
-
-### 可以写
-
-```text
-Huber 整体 MAE 可复现地低于 baseline
-Huber 尾部收益依赖划分
-TailGate 未通过 v3 整体非劣性
-受约束 oracle 存在尾部空间，但材料分组 selector 学不到
-```
-
-### 不能写
-
-```text
-Huber 稳定解决尾部
-TailGate 是有效新方法
-TailGate 尾部优于 baseline
-v1/v2/v3 是三个独立数据集
-```
-
-v1/v2/v3 使用同一批 636 个材料，只是划分不同；它们不是独立数据复现。
-
-## 8. 数据与第三方代码
-
-- JDFT2D 来自 Matbench；使用前请核对原始数据许可。
-- CGCNN 原始实现来自 Xie & Grossman；本发布包只包含适配脚本，不包含完整上游仓库。
-- 详细第三方说明见 `THIRD_PARTY.md`。
-
-## 9. 当前状态
-
-```text
-代码：可复现
-划分：完整
-冻结预测：完整
-模型 checkpoint：未包含
-公开仓库 URL：待填
-```
-
-如果要把本包发布到 GitHub / Zenodo，建议先补：
-
-```text
-LICENSE
-CITATION.cff
-公开数据下载说明
-仓库 URL 与 DOI
-```
-
-
-## License
-
-本仓库代码采用 MIT License，见 `LICENSE`。
-
-Matbench / JDFT2D 数据与上游 CGCNN 代码不自动适用本 LICENSE，具体见 `THIRD_PARTY.md`。

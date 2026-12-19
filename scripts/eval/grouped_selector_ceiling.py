@@ -18,8 +18,9 @@ import numpy as np
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import GroupKFold
 
-DEFAULT_PANEL = Path("C:/Users/HP/WorkBuddy/materials research/screen/artifacts/panel_v2strat_oof_material.csv")
-DEFAULT_OUT = Path("C:/Users/HP/WorkBuddy/materials research/artifacts/grouped_selector")
+PACKAGE_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_PANEL = PACKAGE_ROOT / "screen/artifacts/panel_v2strat_oof_material.csv"
+DEFAULT_OUT = PACKAGE_ROOT / "recomputed/grouped_selector"
 Q90 = 199.98543548583984
 Q95 = 322.635
 

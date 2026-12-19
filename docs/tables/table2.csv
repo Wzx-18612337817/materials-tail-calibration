@@ -1,0 +1,5 @@
+method,mae,top10pct_mae,top5pct_mae,severe_count
+baseline,51.588,231.601,362.558,44
+huber,46.017,238.243,374.050,44
+tail_global,49.893,227.751,360.648,41
+tailgate,46.730,231.886,364.478,43
